@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Horizontal, distribucion del mockup "Controles": video de fondo a pantalla completa,
+     Configuracion arriba-izq, Video/Foto arriba-centro, estado arriba-der,
+     flechas abajo-izq (pulgar izquierdo), Reversa + Acelerador abajo-der (pulgar derecho).
+     Cada pulgar es independiente: Acelerador/Reversa + Izquierda/Derecha a la vez = diagonal. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/negro">
+
+    <ImageView
+        android:id="@+id/camara"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="Video de la cámara"
+        android:scaleType="centerCrop" />
+
+    <!-- Sin senal: interferencia animada encima del ultimo cuadro congelado -->
+    <FrameLayout
+        android:id="@+id/sinVideo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.example.carritogalactus.Interferencia
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.85"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.3"
+                android:text="SIN SEÑAL"
+                android:textColor="@color/verde"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="monospace"
+                android:text="&gt; conéctate a la red Wi-Fi El_Comalito_"
+                android:textColor="@color/verde_tenue"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Sombras suaves para leer los controles sobre cualquier imagen -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="110dp"
+        android:layout_gravity="top"
+        android:background="@drawable/scrim_arriba" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="170dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/scrim_abajo" />
+
+    <!-- Marco de consola alrededor del video, con su etiqueta en el borde inferior -->
+    <!-- Margenes y radio se ajustan en codigo a las esquinas redondas y a la camara frontal -->
+    <View
+        android:id="@+id/marco"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="8dp"
+        android:background="@drawable/marco_verde" />
+
+    <TextView
+        android:id="@+id/etiquetaCam"
+        style="@style/Consola.Etiqueta"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginStart="0dp"
+        android:layout_marginBottom="1dp"
+        android:text="CAM_01 // EN VIVO" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Video y Foto centrados arriba -->
+        <TextView
+            android:id="@+id/btnVideo"
+            style="@style/Boton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:paddingHorizontal="14dp"
+            android:layout_marginEnd="12dp"
+            android:text="VIDEO"
+            app:layout_constraintEnd_toStartOf="@id/btnFoto"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/btnFoto"
+            style="@style/Boton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:paddingHorizontal="14dp"
+            android:text="FOTO"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btnVideo"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/estado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_estado"
+            android:fontFamily="monospace"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:text="[ SIN CONEXIÓN ]"
+            android:textColor="@color/rojo_tenue"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/btnFoto"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/btnFoto" />
+
+        <!-- Pulgar izquierdo: direccion. Toda la zona (con su padding) recibe el toque;
+             se activa la flecha mas cercana y se puede deslizar entre ellas sin soltar. -->
+        <LinearLayout
+            android:id="@+id/zonaDireccion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <View
+                android:id="@+id/btnIzquierda"
+                android:layout_width="124dp"
+                android:layout_height="118dp"
+                android:background="@drawable/flecha_izq"
+                android:contentDescription="Izquierda" />
+
+            <View
+                android:id="@+id/btnDerecha"
+                android:layout_width="124dp"
+                android:layout_height="118dp"
+                android:layout_marginStart="16dp"
+                android:background="@drawable/flecha_der"
+                android:contentDescription="Derecha" />
+        </LinearLayout>
+
+        <!-- Pulgar derecho: el Acelerador queda donde descansa el pulgar,
+             Reversa abajo a su izquierda (como el mockup); se desliza entre ambos. -->
+        <LinearLayout
+            android:id="@+id/zonaPedales"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:gravity="bottom"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <TextView
+                android:id="@+id/btnReversa"
+                style="@style/Boton"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/bg_reversa"
+                android:clickable="false"
+                android:focusable="false"
+                android:text="REVERSA"
+                android:textColor="@color/texto_reversa"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/btnPedal"
+                style="@style/Boton"
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:layout_marginBottom="40dp"
+                android:background="@drawable/bg_acelerador"
+                android:clickable="false"
+                android:focusable="false"
+                android:text="ACELERADOR"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

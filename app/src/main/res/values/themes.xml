@@ -1,0 +1,82 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.CarritoGalactus" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    </style>
+
+    <style name="Theme.CarritoGalactus" parent="Base.Theme.CarritoGalactus" />
+
+    <!-- Boton del controlador, estilo consola sobre el video: panel oscuro, borde verde,
+         se rellena al presionar -->
+    <style name="Boton">
+        <item name="android:background">@drawable/bg_boton</item>
+        <item name="android:gravity">center</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textColor">@color/texto_boton_consola</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- ===== Estilo consola (pantalla de inicio) ===== -->
+    <style name="Consola">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textColor">@color/verde</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!-- Marco con borde verde -->
+    <style name="Consola.Marco">
+        <item name="android:background">@drawable/marco_verde</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <!-- Etiqueta encajada en el borde superior del marco, como "Global Settings" -->
+    <style name="Consola.Etiqueta">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:background">@color/negro</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.1</item>
+    </style>
+
+    <!-- Fila "CLAVE ........ valor" -->
+    <style name="Consola.Clave">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">@color/verde_tenue</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="Consola.Valor">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Consola.Boton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/boton_consola</item>
+        <item name="android:textColor">@color/texto_boton_consola</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">5dp</item>
+        <item name="android:paddingBottom">5dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+</resources>

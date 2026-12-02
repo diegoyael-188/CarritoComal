@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inicio estilo consola: panel izquierdo con marcos etiquetados (enlace + control),
+     panel derecho = visor con el carro 3D en ASCII y acciones arriba a la derecha. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/negro"
+    android:orientation="horizontal"
+    tools:context=".MainActivity">
+
+    <!-- ===== Panel izquierdo ===== -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="0.85"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="8dp">
+
+            <!-- Titulo: ocupa todo el ancho del panel y crece hasta 54dp de alto (autoSize) -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:autoSizeMaxTextSize="58sp"
+                android:autoSizeMinTextSize="28sp"
+                android:autoSizeTextType="uniform"
+                android:fontFamily="sans-serif-black"
+                android:gravity="center_vertical"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.02"
+                android:maxLines="1"
+                android:text="EL COMAL"
+                android:textColor="@color/white" />
+
+            <TextView
+                style="@style/Consola"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:letterSpacing="0.15"
+                android:text="// CARRITO CON CÁMARA" />
+
+            <!-- Marco: enlace -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp">
+
+                <LinearLayout
+                    style="@style/Consola.Marco"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <TextView style="@style/Consola.Clave" android:text="VEHÍCULO ·········" />
+
+                        <TextView
+                            android:id="@+id/valVehiculo"
+                            style="@style/Consola.Valor"
+                            android:fontFamily="monospace"
+                            android:text="[ BUSCANDO… ]"
+                            android:textColor="@color/ambar_tenue"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp">
+
+                        <TextView style="@style/Consola.Clave" android:text="CÁMARA ···········" />
+
+                        <TextView
+                            android:id="@+id/valCamara"
+                            style="@style/Consola.Valor"
+                            android:fontFamily="monospace"
+                            android:text="[ SIN SEÑAL ]"
+                            android:textColor="@color/rojo_tenue"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp">
+
+                        <TextView style="@style/Consola.Clave" android:text="RED ··············" />
+
+                        <TextView
+                            style="@style/Consola.Valor"
+                            android:fontFamily="monospace"
+                            android:text="El_Comalito_"
+                            android:textColor="@color/white"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp">
+
+                        <TextView style="@style/Consola.Clave" android:text="IP ···············" />
+
+                        <TextView
+                            android:id="@+id/valIp"
+                            style="@style/Consola.Valor"
+                            android:fontFamily="monospace"
+                            android:text="192.168.4.1"
+                            android:textColor="@color/white"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView style="@style/Consola.Etiqueta" android:fontFamily="monospace"
+                    android:textColor="@color/verde" android:text="ENLACE" />
+            </FrameLayout>
+
+            <!-- Marco: control -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp">
+
+                <LinearLayout
+                    style="@style/Consola.Marco"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Consola"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="&gt; abrir pantalla del controlador"
+                        android:textColor="@color/verde_tenue" />
+
+                    <TextView
+                        android:id="@+id/btnVamos"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/boton_principal"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:letterSpacing="0.2"
+                        android:text="▶ VAMOS_"
+                        android:textColor="@color/negro"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView style="@style/Consola.Etiqueta" android:fontFamily="monospace"
+                    android:textColor="@color/verde" android:text="CONTROL" />
+            </FrameLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ===== Panel derecho: visor ===== -->
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.4"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="20dp">
+
+        <FrameLayout
+            style="@style/Consola.Marco"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="10dp">
+
+            <com.example.carritogalactus.CarroAscii
+                android:id="@+id/carro"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="0dp"
+                android:layout_marginBottom="0dp"
+                android:contentDescription="Carro 3D en ASCII" />
+
+            <!-- Acciones del visor -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end">
+
+                <TextView android:id="@+id/btnReintentar" style="@style/Consola.Boton"
+                    android:fontFamily="monospace" android:text="↻ REINTENTAR" />
+
+                <TextView android:id="@+id/btnCopiar" style="@style/Consola.Boton"
+                    android:layout_marginStart="6dp" android:fontFamily="monospace"
+                    android:text="COPIAR" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/lineaEstado"
+                style="@style/Consola"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|start"
+                android:text="&gt; buscando a EL COMAL…"
+                android:textSize="11sp" />
+        </FrameLayout>
+
+        <TextView style="@style/Consola.Etiqueta" android:fontFamily="monospace"
+            android:textColor="@color/verde" android:text="VISOR // AUTO_3D" />
+    </FrameLayout>
+</LinearLayout>
